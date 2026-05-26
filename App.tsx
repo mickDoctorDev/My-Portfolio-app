@@ -10,12 +10,10 @@ import Footer from './components/Footer';
 import ScrollToTopButton from './components/ScrollToTopButton';
 import Timeline from './components/Timeline';
 import Welcome from './components/Welcome';
-
 import PortfolioViewer from './components/PortfolioViewer';
+import InteractiveBackground from './components/InteractiveBackground';
 
 const App: React.FC = () => {
-  const [stars, setStars] = useState<React.ReactNode[]>([]);
-  const [meteors, setMeteors] = useState<React.ReactNode[]>([]);
   const [currentView, setCurrentView] = useState<'welcome' | 'home' | 'timeline' | 'portfolio'>('welcome');
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
 
@@ -27,43 +25,6 @@ const App: React.FC = () => {
       document.documentElement.classList.remove('dark');
     }
   }, [theme]);
-
-  useEffect(() => {
-    const generateStars = () => {
-      const newStars = [];
-      const numStars = 250;
-      for (let i = 0; i < numStars; i++) {
-        const style = {
-          left: `${Math.random() * 100}%`,
-          top: `${Math.random() * 100}%`,
-          width: `${Math.random() * 2 + 1}px`,
-          height: `${Math.random() * 2 + 1}px`,
-          animationDelay: `${Math.random() * 10}s`,
-          animationDuration: `${Math.random() * 5 + 5}s`,
-        };
-        newStars.push(<div key={`star-${i}`} className="absolute bg-white rounded-full star-twinkle" style={style}></div>);
-      }
-      setStars(newStars);
-    };
-
-    const generateMeteors = () => {
-      const newMeteors = [];
-      const numMeteors = 5;
-      for (let i = 0; i < numMeteors; i++) {
-        const style = {
-          left: `${Math.random() * 80 + 10}%`,
-          top: `${-10 - Math.random() * 20}%`,
-          animationDelay: `${Math.random() * 15}s`,
-          animationDuration: `${Math.random() * 5 + 3}s`,
-        };
-        newMeteors.push(<div key={`meteor-${i}`} className="meteor" style={style}></div>);
-      }
-      setMeteors(newMeteors);
-    };
-
-    generateStars();
-    generateMeteors();
-  }, []);
 
   const handleNavigate = (view: 'welcome' | 'home' | 'timeline' | 'portfolio', sectionId?: string) => {
     if (view !== currentView) {
@@ -100,10 +61,7 @@ const App: React.FC = () => {
         ? 'bg-gradient-to-b from-black via-[#1e0a33] to-[#3a1d5f]'
         : 'bg-gradient-to-b from-blue-50 via-white to-purple-50'
         }`}>
-        <div className={`transition-opacity duration-500 ${theme === 'dark' ? 'opacity-100' : 'opacity-0'}`}>
-          {stars}
-          {meteors}
-        </div>
+        <InteractiveBackground theme={theme} />
       </div>
 
       {currentView === 'welcome' ? (

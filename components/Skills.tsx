@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import type { Skill } from '../types';
+import AnimateOnScroll from './AnimateOnScroll';
 import { 
   ReactIcon, 
   TypeScriptIcon, 
@@ -17,11 +18,9 @@ import {
   HTML5Icon,
   FlutterIcon,
   CSS3Icon,
-
 } from './Icons';
 
 const skillsData: Skill[] = [
-
   { name: 'Python', icon: <PythonIcon /> },
   { name: 'C++', icon: <CPPIcon />},
   { name: 'Dart', icon: <DartIcon />},
@@ -38,7 +37,6 @@ const skillsData: Skill[] = [
   { name: 'Flutter', icon: <FlutterIcon />},
   { name: 'Figma', icon: <FigmaIcon /> },
   { name: 'Git', icon: <GitIcon /> },
-
 ];
 
 const SkillCard = ({ skill }: { skill: Skill }) => (
@@ -126,34 +124,38 @@ const Skills: React.FC = () => {
       </div>
       
       <div className="container mx-auto text-center">
-        <h2 className="text-3xl md:text-4xl font-bold mb-12 bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-300 dark:to-pink-400">
-          My Tech Toolkit
-        </h2>
+        <AnimateOnScroll animation="slide-up">
+          <h2 className="text-3xl md:text-4xl font-bold mb-12 bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-300 dark:to-pink-400">
+            My Tech Toolkit
+          </h2>
+        </AnimateOnScroll>
 
-        <div className="relative white w-full mx-auto rounded-lg">
-          {/* Gradient Masks for fading effect at edges - Adjusted for light/dark */}
-          <div className="absolute rounded-l-3xl top-0 left-0 z-20 w-12 md:w-22 h-full bg-gradient-to-r from-blue-50 dark:from-[#4b1980] to-transparent pointer-events-none"></div>
-          <div className="absolute rounded-r-3xl top-0 right-0 z-20 w-12 md:w-22 h-full bg-gradient-to-l from-purple-50 dark:from-[#4b1980] to-transparent pointer-events-none"></div>
-          {/* Scrollable Container */}
-          <div 
-            ref={scrollRef}
-            className="flex overflow-x-hidden cursor-grab active:cursor-grabbing py-10 px-4 select-none"
-            onMouseDown={handleMouseDown}
-            onMouseLeave={handleMouseLeave}
-            onMouseUp={handleMouseUp}
-            onMouseMove={handleMouseMove}
-            onMouseEnter={() => setIsPaused(true)}
-          >
-            <div className="grid grid-rows-2 grid-flow-col gap-6 px-4">
-              {displaySkills.map((skill, index) => (
-                <SkillCard key={`${skill.name}-${index}`} skill={skill} />
-              ))}
+        <AnimateOnScroll animation="slide-up" delay={150}>
+          <div className="relative white w-full mx-auto rounded-lg">
+            {/* Gradient Masks for fading effect at edges - Adjusted for light/dark */}
+            <div className="absolute rounded-l-3xl top-0 left-0 z-20 w-12 md:w-22 h-full bg-gradient-to-r from-blue-50 dark:from-[#4b1980] to-transparent pointer-events-none"></div>
+            <div className="absolute rounded-r-3xl top-0 right-0 z-20 w-12 md:w-22 h-full bg-gradient-to-l from-purple-50 dark:from-[#4b1980] to-transparent pointer-events-none"></div>
+            {/* Scrollable Container */}
+            <div 
+              ref={scrollRef}
+              className="flex overflow-x-hidden cursor-grab active:cursor-grabbing py-10 px-4 select-none"
+              onMouseDown={handleMouseDown}
+              onMouseLeave={handleMouseLeave}
+              onMouseUp={handleMouseUp}
+              onMouseMove={handleMouseMove}
+              onMouseEnter={() => setIsPaused(true)}
+            >
+              <div className="grid grid-rows-2 grid-flow-col gap-6 px-4">
+                {displaySkills.map((skill, index) => (
+                  <SkillCard key={`${skill.name}-${index}`} skill={skill} />
+                ))}
+              </div>
+            </div>
+            <div className="container text-center">
+              <div className="animate-pulse space-x-4 bold">Drag / Hover - Pause</div>
             </div>
           </div>
-          <div className = "container text-center">
-            <div className = "animate-pulse space-x-4 bold">Drag / Hover - Pause</div>
-          </div>
-        </div>
+        </AnimateOnScroll>
       </div>
     </section>
   );

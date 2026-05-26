@@ -4,7 +4,10 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cosmic Portfolio</title>
+    <title>Orbis Space NFT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Condiment&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -12,7 +15,13 @@
         theme: {
           extend: {
             colors: {
-              // custom colors if needed
+              cream: '#EFF4FF',
+              neon: '#6FFF00',
+            },
+            fontFamily: {
+              grotesk: ['Anton', 'sans-serif'],
+              condiment: ['Condiment', 'cursive'],
+              mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', '"Liberation Mono"', '"Courier New"', 'monospace'],
             }
           }
         }
@@ -25,15 +34,55 @@
       body {
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+        background-color: #010828;
+        color: #EFF4FF;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
       }
+      
+      /* Liquid Glass CSS Effect */
+      .liquid-glass {
+        background: rgba(255, 255, 255, 0.01) !important;
+        background-blend-mode: luminosity !important;
+        backdrop-filter: blur(4px) !important;
+        -webkit-backdrop-filter: blur(4px) !important;
+        border: none !important;
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1) !important;
+        position: relative;
+        overflow: hidden;
+      }
+      .liquid-glass::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1.4px;
+        background: linear-gradient(180deg,
+          rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 20%,
+          rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%,
+          rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45) 100%);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+      }
+
       @keyframes float {
-        0% { transform: translateY(0px); }
-        50% { transform: translateY(-20px); }
-        100% { transform: translateY(0px); }
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-25px) rotate(6deg); }
       }
-      .animate-float {
-        animation: float 6s ease-in-out infinite;
+      .animate-float-slow {
+        animation: float 12s ease-in-out infinite;
       }
+
+      @keyframes drift {
+        0% { transform: translate(-20vw, 20vh) scale(0.6); }
+        50% { transform: translate(100vw, 35vh) scale(1.1) rotate(15deg); }
+        100% { transform: translate(-20vw, 20vh) scale(0.6); }
+      }
+      .animate-drift {
+        animation: drift 150s linear infinite;
+      }
+
       @keyframes star-twinkle {
         0% { opacity: 0.2; }
         25% { opacity: 1; }
@@ -83,6 +132,44 @@
       @keyframes slideUp {
         from { transform: translateY(20px); opacity: 0; }
         to { transform: translateY(0); opacity: 1; }
+      }
+
+      /* Hardware accelerated scroll reveal animations */
+      .reveal-element {
+        opacity: 0;
+        transition-property: opacity, transform;
+        transition-duration: 800ms;
+        transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: transform, opacity;
+      }
+      
+      .reveal-element.reveal-fade-in {
+        transform: none;
+      }
+      .reveal-element.reveal-slide-up {
+        transform: translateY(35px);
+      }
+      .reveal-element.reveal-slide-left {
+        transform: translateX(35px);
+      }
+      .reveal-element.reveal-slide-right {
+        transform: translateX(-35px);
+      }
+      .reveal-element.reveal-zoom-in {
+        transform: scale(0.95);
+      }
+
+      .reveal-element.is-visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .reveal-element {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
       }
     </style>
   <script type="importmap">
