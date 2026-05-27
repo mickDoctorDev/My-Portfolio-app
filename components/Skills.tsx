@@ -43,17 +43,16 @@ const SkillCard = ({ skill }: { skill: Skill }) => (
   <div
     className="
       group/card relative flex flex-col items-center justify-center p-6
-      bg-white/80 dark:bg-white/5 backdrop-blur-sm border border-purple-200 dark:border-purple-800/30 rounded-xl
+      liquid-glass border border-white/10 rounded-2xl
       transition-all duration-500 ease-out
-      hover:bg-gradient-to-br hover:from-purple-100 hover:to-purple-50 dark:hover:from-purple-50 dark:hover:to-white
-      hover:border-purple-400 hover:scale-105 hover:shadow-[0_0_40px_rgba(168,85,247,0.5)]
-      w-[180px] h-[160px] select-none cursor-pointer
+      hover:border-neon/40 hover:scale-105 hover:shadow-[0_0_35px_rgba(111,255,0,0.2)]
+      w-[180px] h-[160px] select-none cursor-pointer shadow-[0_4px_30px_rgba(0,0,0,0.3)]
     "
   >
-    <div className="w-16 h-16 mb-4 text-purple-600 dark:text-purple-400 transition-colors duration-300 group-hover/card:text-purple-700">
+    <div className="w-16 h-16 mb-4 text-cream transition-colors duration-300 group-hover/card:text-neon">
       {skill.icon}
     </div>
-    <p className="text-lg font-semibold text-gray-700 dark:text-gray-300 transition-colors duration-300 group-hover/card:text-purple-900">
+    <p className="text-lg font-mono text-cream transition-colors duration-300 group-hover/card:text-neon">
       {skill.name}
     </p>
   </div>
@@ -116,25 +115,31 @@ const Skills: React.FC = () => {
 
   return (
     <section id="skills" className="py-20 md:py-32 relative">
-      <div className="absolute top-20 right-20 w-16 h-16 -z-10 opacity-70 hidden md:block">
-          <div className="w-full h-full rounded-full bg-gray-300 dark:bg-gray-400 shadow-inner">
-            <div className="absolute top-3 right-3 w-4 h-4 bg-gray-400/50 dark:bg-gray-500/50 rounded-full"></div>
-            <div className="absolute bottom-4 left-2 w-2 h-2 bg-gray-400/50 dark:bg-gray-500/50 rounded-full"></div>
+      <div className="absolute top-20 right-20 w-16 h-16 -z-10 opacity-30 hidden md:block">
+          <div className="w-full h-full rounded-full bg-gradient-to-br from-cream to-slate-400 shadow-[0_0_20px_rgba(239,244,255,0.25)] relative">
+            <div className="absolute top-3 right-3 w-4 h-4 bg-slate-500/40 rounded-full"></div>
+            <div className="absolute bottom-4 left-2 w-2 h-2 bg-slate-500/40 rounded-full"></div>
           </div>
       </div>
       
-      <div className="container mx-auto text-center">
+      <div className="container mx-auto text-center px-4 md:px-8">
         <AnimateOnScroll animation="slide-up">
-          <h2 className="text-3xl md:text-4xl font-bold mb-12 bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-300 dark:to-pink-400">
+          <h2 className="text-3xl md:text-5xl font-grotesk uppercase tracking-widest text-cream mb-2">
             My Tech Toolkit
           </h2>
+          {/* Accent Cursive Subtitle */}
+          <p className="text-2xl font-condiment text-neon tracking-wide mb-4 transform -rotate-1 select-none">
+            An inventory of systems and modules
+          </p>
+          {/* Underline neon bar */}
+          <div className="w-20 h-1 bg-neon mx-auto mb-12 rounded-full shadow-[0_0_8px_#6FFF00]"></div>
         </AnimateOnScroll>
 
         <AnimateOnScroll animation="slide-up" delay={150}>
-          <div className="relative white w-full mx-auto rounded-lg">
-            {/* Gradient Masks for fading effect at edges - Adjusted for light/dark */}
-            <div className="absolute rounded-l-3xl top-0 left-0 z-20 w-12 md:w-22 h-full bg-gradient-to-r from-blue-50 dark:from-[#4b1980] to-transparent pointer-events-none"></div>
-            <div className="absolute rounded-r-3xl top-0 right-0 z-20 w-12 md:w-22 h-full bg-gradient-to-l from-purple-50 dark:from-[#4b1980] to-transparent pointer-events-none"></div>
+          <div className="relative w-full mx-auto rounded-lg">
+            {/* Gradient Masks for fading effect at edges - Adjusted for space theme */}
+            <div className="absolute rounded-l-3xl top-0 left-0 z-20 w-12 md:w-22 h-full bg-gradient-to-r from-[#010828] to-transparent pointer-events-none"></div>
+            <div className="absolute rounded-r-3xl top-0 right-0 z-20 w-12 md:w-22 h-full bg-gradient-to-l from-[#010828] to-transparent pointer-events-none"></div>
             {/* Scrollable Container */}
             <div 
               ref={scrollRef}
@@ -152,7 +157,7 @@ const Skills: React.FC = () => {
               </div>
             </div>
             <div className="container text-center">
-              <div className="animate-pulse space-x-4 bold">Drag / Hover - Pause</div>
+              <div className="animate-pulse space-x-4 font-mono text-xs uppercase tracking-widest text-cream/50">Drag / Hover - Pause</div>
             </div>
           </div>
         </AnimateOnScroll>

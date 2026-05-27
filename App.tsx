@@ -12,6 +12,7 @@ import Timeline from './components/Timeline';
 import Welcome from './components/Welcome';
 import PortfolioViewer from './components/PortfolioViewer';
 import InteractiveBackground from './components/InteractiveBackground';
+import SpaceBackground from './components/SpaceBackground';
 
 const App: React.FC = () => {
   const [currentView, setCurrentView] = useState<'welcome' | 'home' | 'timeline' | 'portfolio'>('welcome');
@@ -56,11 +57,9 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen font-sans transition-colors duration-300 dark:text-white text-gray-900 overflow-x-hidden">
-      <div className={`fixed inset-0 z-0 pointer-events-none transition-colors duration-500 ${theme === 'dark'
-        ? 'bg-gradient-to-b from-black via-[#1e0a33] to-[#3a1d5f]'
-        : 'bg-gradient-to-b from-blue-50 via-white to-purple-50'
-        }`}>
+    <div className="min-h-screen font-mono transition-colors duration-300 text-cream overflow-x-hidden bg-[#010828]">
+      <div className="fixed inset-0 z-0 pointer-events-none bg-[#010828]">
+        <SpaceBackground />
         <InteractiveBackground theme={theme} />
       </div>
 

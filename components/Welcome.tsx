@@ -20,65 +20,92 @@ const Welcome: React.FC<WelcomeProps> = ({ onEnter, onOpenPortfolio }) => {
     };
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen text-center relative z-50">
+        <div className="flex flex-col items-center justify-center min-h-screen text-center relative z-50 px-4">
             {isLaunching && <RocketAnimation onComplete={handleAnimationComplete} />}
 
             <div className={`transition-opacity duration-1000 ${isLaunching ? 'opacity-0' : 'opacity-100'} flex flex-col items-center`}>
                 {/* Central Content */}
-                <div className="mb-10 relative group">
-                    <div className="absolute inset-0 bg-purple-500/20 blur-[100px] rounded-full animate-pulse"></div>
+                <div className="mb-8 relative group">
+                    <div className="absolute inset-0 bg-neon/15 blur-[100px] rounded-full animate-pulse"></div>
                     <div className="relative pointer-events-none transform hover:scale-105 transition-transform duration-500">
                         <Astronaut />
                     </div>
                 </div>
 
-                <h1 className="text-5xl md:text-7xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 mb-6 animate-[fadeIn_1s_ease-out]">
+                <h1 className="text-5xl md:text-7xl font-grotesk uppercase tracking-wider text-cream mb-2 select-none animate-[fadeIn_1s_ease-out] drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
                     Welcome to My Universe
                 </h1>
 
-                <p className="text-gray-300 text-xl md:text-2xl mb-12 max-w-2xl mx-auto opacity-80 animate-[fadeIn_1.5s_ease-out]">
+                {/* Accent cursive overlay text in Condiment font & neon color */}
+                <p className="text-2xl md:text-3xl font-condiment text-neon tracking-wide mb-8 transform -rotate-1 select-none animate-[fadeIn_1.2s_ease-out]">
+                    Exploring the cosmic canvas of code
+                </p>
+
+                <p className="font-mono text-cream/70 text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed select-none animate-[fadeIn_1.5s_ease-out]">
                     Explore the galaxy of code, creativity, and innovation.
                 </p>
 
-                {/* Social Media Links */}
-                <div className="flex space-x-8 mb-12 animate-[slideUp_1s_ease-out]">
-                    <a href="https://github.com/mickDoctorDev/" target="_blank" rel="noopener noreferrer" className="text-white hover:text-cyan-400 transform hover:scale-125 transition-all duration-300">
-                        <GitHubIcon className="w-10 h-10" />
+                {/* Social Media Links styled with liquid-glass */}
+                <div className="flex space-x-6 mb-12 animate-[slideUp_1s_ease-out]">
+                    <a
+                        href="https://github.com/mickDoctorDev/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="liquid-glass w-14 h-14 rounded-full flex items-center justify-center text-cream hover:text-neon transform hover:scale-125 transition-all duration-300 shadow-[0_4px_30px_rgba(0,0,0,0.2)]"
+                        aria-label="GitHub"
+                    >
+                        <GitHubIcon className="w-6 h-6" />
                     </a>
-                    <a href="https://www.linkedin.com/in/noppawat-loryingyongphaisal-129808343" target="_blank" rel="noopener noreferrer" className="text-white hover:text-cyan-400 transform hover:scale-125 transition-all duration-300">
-                        <LinkedInIcon className="w-10 h-10" />
+                    <a
+                        href="https://www.linkedin.com/in/noppawat-loryingyongphaisal-129808343"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="liquid-glass w-14 h-14 rounded-full flex items-center justify-center text-cream hover:text-neon transform hover:scale-125 transition-all duration-300 shadow-[0_4px_30px_rgba(0,0,0,0.2)]"
+                        aria-label="LinkedIn"
+                    >
+                        <LinkedInIcon className="w-6 h-6" />
                     </a>
-                    <a href="https://www.instagram.com/nop_mick" target="_blank" rel="noopener noreferrer" className="text-white hover:text-pink-400 transform hover:scale-125 transition-all duration-300">
-                        <InstagramIcon className="w-10 h-10" />
+                    <a
+                        href="https://www.instagram.com/nop_mick"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="liquid-glass w-14 h-14 rounded-full flex items-center justify-center text-cream hover:text-neon transform hover:scale-125 transition-all duration-300 shadow-[0_4px_30px_rgba(0,0,0,0.2)]"
+                        aria-label="Instagram"
+                    >
+                        <InstagramIcon className="w-6 h-6" />
                     </a>
-                    <a href="https://www.facebook.com/nph.wrrth.n.hlx.ying.yng.phisal" target="_blank" rel="noopener noreferrer" className="text-white hover:text-blue-400 transform hover:scale-125 transition-all duration-300">
-                        <FacebookIcon className="w-10 h-10" />
+                    <a
+                        href="https://www.facebook.com/nph.wrrth.n.hlx.ying.yng.phisal"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="liquid-glass w-14 h-14 rounded-full flex items-center justify-center text-cream hover:text-neon transform hover:scale-125 transition-all duration-300 shadow-[0_4px_30px_rgba(0,0,0,0.2)]"
+                        aria-label="Facebook"
+                    >
+                        <FacebookIcon className="w-6 h-6" />
                     </a>
                 </div>
 
-                {/* Navigation Buttons */}
+                {/* Navigation Buttons styled with liquid-glass */}
                 <div className="flex flex-col md:flex-row gap-6 animate-[slideUp_1.5s_ease-out]">
-
                     <button
                         onClick={handleEnter}
-                        className="group relative px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full text-white font-bold text-lg shadow-[0_0_20px_rgba(168,85,247,0.5)] hover:shadow-[0_0_40px_rgba(168,85,247,0.8)] hover:scale-110 transition-all duration-300 overflow-hidden"
+                        className="liquid-glass group relative px-10 py-5 rounded-full text-cream font-grotesk uppercase tracking-widest text-lg shadow-[0_0_20px_rgba(111,255,0,0.12)] hover:shadow-[0_0_35px_rgba(111,255,0,0.35)] hover:scale-110 transition-all duration-300"
                     >
-                        <span className="relative z-10 flex items-center gap-2">
+                        <span className="relative z-10 flex items-center gap-2 group-hover:text-neon transition-colors">
                             🚀 Enter Website
                         </span>
-                        <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
                     </button>
 
                     <button
                         onClick={onOpenPortfolio}
-                        className="group relative px-8 py-4 bg-transparent border-2 border-cyan-400 rounded-full text-cyan-400 font-bold text-lg shadow-[0_0_10px_rgba(34,211,238,0.3)] hover:bg-cyan-400 hover:text-black hover:shadow-[0_0_30px_rgba(34,211,238,0.6)] hover:scale-105 transition-all duration-300"
+                        className="liquid-glass group relative px-10 py-5 rounded-full text-cream font-grotesk uppercase tracking-widest text-lg shadow-[0_0_20px_rgba(111,255,0,0.08)] hover:shadow-[0_0_35px_rgba(111,255,0,0.25)] hover:scale-105 transition-all duration-300"
                     >
-                        📚 Portfolio มัธยม - เรื่องราวของเด็กสายคอม
+                        <span className="relative z-10 flex items-center gap-2 group-hover:text-neon transition-colors">
+                            📚 Portfolio มัธยม
+                        </span>
                     </button>
-
                 </div>
             </div>
-
         </div>
     );
 };

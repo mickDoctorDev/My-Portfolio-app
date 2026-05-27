@@ -23,19 +23,19 @@ const Timeline: React.FC = () => {
 
   return (
     <section id="timeline" className="py-20 md:py-32 relative overflow-hidden min-h-screen">
-      {/* 
-        Removed opaque background to blend with global App background.
-        Kept a very subtle gradient to ensure text readability if needed, but mostly transparent.
-      */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0B0B1E]/30 to-transparent -z-10"></div>
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#010828]/50 to-transparent -z-10"></div>
 
       <div className="container mx-auto px-4 md:px-8 relative z-10">
         <AnimateOnScroll animation="slide-up">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
+            <h2 className="text-3xl md:text-5xl font-grotesk uppercase tracking-widest text-cream mb-2">
               Mission Log
             </h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
+            <p className="text-2xl font-condiment text-neon tracking-wide mb-4 transform -rotate-1 select-none">
+              A chronicle of development phases
+            </p>
+            <div className="w-20 h-1 bg-neon mx-auto mb-6 rounded-full shadow-[0_0_8px_#6FFF00]"></div>
+            <p className="text-cream/70 max-w-2xl mx-auto font-mono text-sm md:text-base">
               Select mission phases to view the trajectory.
             </p>
           </div>
@@ -51,10 +51,10 @@ const Timeline: React.FC = () => {
                   key={category}
                   onClick={() => toggleCategory(category)}
                   className={`
-                    relative px-6 py-3 rounded-full font-bold text-sm md:text-base transition-all duration-300 border-2
+                    liquid-glass relative px-6 py-3 rounded-full font-grotesk uppercase tracking-widest text-sm transition-all duration-300 border-2
                     ${isActive
-                      ? 'bg-purple-600/40 border-purple-500 text-purple-200 shadow-[0_0_20px_rgba(168,85,247,0.5)]'
-                      : 'bg-white/5 border-white/10 text-gray-500 hover:border-purple-500/30 hover:text-purple-300'}
+                      ? 'border-neon text-neon shadow-[0_0_20px_rgba(111,255,0,0.3)] bg-white/[0.02]'
+                      : 'border-white/10 text-cream/55 hover:border-neon/30 hover:text-neon/70'}
                   `}
                 >
                   {/* Rocket Icon for Active Tab */}
@@ -73,7 +73,7 @@ const Timeline: React.FC = () => {
         {/* Timeline Content */}
         <div className="relative max-w-4xl mx-auto">
           {/* Central Line - Always visible to show continuity */}
-          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-purple-500/0 via-purple-500/30 to-purple-500/0 md:-ml-0.5"></div>
+          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-neon/0 via-neon/20 to-neon/0 md:-ml-0.5 shadow-[0_0_8px_rgba(111,255,0,0.15)]"></div>
 
           <div className="space-y-12">
             {filteredData.map((item, index) => (
@@ -81,7 +81,7 @@ const Timeline: React.FC = () => {
 
                 {/* Planet/Node */}
                 <div className="absolute left-4 md:left-1/2 -translate-x-1/2 w-8 h-8 z-20 flex items-center justify-center">
-                  <div className="w-4 h-4 bg-cyan-400 rounded-full shadow-[0_0_15px_rgba(34,211,238,0.8)] relative">
+                  <div className="w-4 h-4 bg-neon rounded-full shadow-[0_0_15px_#6FFF00] relative">
                     <div className="absolute inset-0 bg-white rounded-full animate-ping opacity-20"></div>
                   </div>
                 </div>
@@ -96,31 +96,31 @@ const Timeline: React.FC = () => {
                     delay={100}
                     className="w-full"
                   >
-                    <div className="group relative bg-[#16162c]/60 backdrop-blur-md border border-purple-500/20 p-6 rounded-2xl hover:border-cyan-400/50 transition-all duration-300 hover:shadow-[0_0_30px_rgba(34,211,238,0.1)]">
+                    <div className="group relative liquid-glass border border-white/10 p-6 rounded-2xl hover:border-neon/40 transition-all duration-300 hover:shadow-[0_0_30px_rgba(111,255,0,0.15)]">
 
                       {/* Decorative Corner */}
                       <div className="absolute top-0 right-0 w-16 h-16 overflow-hidden rounded-tr-2xl">
-                        <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-bl from-purple-500/10 to-transparent transform rotate-45 translate-x-10 -translate-y-10 group-hover:from-cyan-400/20 transition-colors duration-300"></div>
+                        <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-bl from-neon/10 to-transparent transform rotate-45 translate-x-10 -translate-y-10 group-hover:from-neon/20 transition-colors duration-300"></div>
                       </div>
 
                       <div className="flex items-center justify-between mb-4">
-                        <span className="inline-block px-3 py-1 rounded-md bg-purple-900/30 border border-purple-500/30 text-cyan-300 text-xs font-mono">
+                        <span className="inline-block px-3 py-1 rounded-md bg-[#010828]/60 border border-neon/30 text-neon text-xs font-mono">
                           {item.year}
                         </span>
-                        <span className="text-xs text-purple-400/70 uppercase tracking-widest">{item.category}</span>
+                        <span className="text-xs text-cream/50 uppercase tracking-widest font-mono">{item.category}</span>
                       </div>
 
-                      <h3 className="text-xl font-bold text-white mb-3 group-hover:text-cyan-300 transition-colors">
+                      <h3 className="text-2xl font-grotesk uppercase tracking-wider text-cream mb-3 group-hover:text-neon transition-colors">
                         {item.title}
                       </h3>
 
-                      <p className="text-gray-400 text-sm leading-relaxed mb-4">
+                      <p className="text-cream/70 font-mono text-sm leading-relaxed mb-4">
                         {item.description}
                       </p>
 
                       {item.image && (
                         <div className="max-h-0 overflow-hidden group-hover:max-h-96 transition-all duration-700 ease-in-out">
-                          <div className="mt-4 rounded-lg overflow-hidden border border-purple-500/20 shadow-lg">
+                          <div className="mt-4 rounded-lg overflow-hidden border border-white/10 shadow-lg">
                             <img
                               src={item.image}
                               alt={item.title}
@@ -137,7 +137,7 @@ const Timeline: React.FC = () => {
           </div>
 
           {filteredData.length === 0 && (
-            <div className="text-center text-gray-500 py-20">
+            <div className="text-center text-cream/50 font-mono py-20">
               <p>Select a mission phase to view data.</p>
             </div>
           )}
