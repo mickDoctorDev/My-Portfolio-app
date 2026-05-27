@@ -13,6 +13,7 @@ import Welcome from './components/Welcome';
 import PortfolioViewer from './components/PortfolioViewer';
 import InteractiveBackground from './components/InteractiveBackground';
 import SpaceBackground from './components/SpaceBackground';
+import FloatingSocialDock from './components/FloatingSocialDock';
 
 const App: React.FC = () => {
   const [currentView, setCurrentView] = useState<'welcome' | 'home' | 'timeline' | 'portfolio'>('welcome');
@@ -63,6 +64,8 @@ const App: React.FC = () => {
         <InteractiveBackground theme={theme} />
       </div>
 
+      <FloatingSocialDock />
+
       {currentView === 'welcome' ? (
         <Welcome
           onEnter={() => handleNavigate('home')}
@@ -80,7 +83,7 @@ const App: React.FC = () => {
             theme={theme}
             toggleTheme={toggleTheme}
           />
-          <main className="container mx-auto px-4 md:px-8 flex-grow">
+          <main className="flex-grow w-full">
             <Hero />
             <About onNavigate={handleNavigate as any} />
             <CoreTraits />

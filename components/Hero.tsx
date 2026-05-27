@@ -56,6 +56,18 @@ const Hero: React.FC = () => {
 
   return (
     <section id="home" className="min-h-screen flex items-center justify-center py-20 relative overflow-hidden">
+      <div className="absolute inset-0 -z-10 w-full h-full overflow-hidden">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover scale-105"
+        >
+          <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260331_045634_e1c98c76-1265-4f5c-882a-4276f2080894.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-[#010828]/60" />
+      </div>
       <div className="container mx-auto flex flex-col md:flex-row items-center justify-between text-center md:text-left px-4 md:px-8">
         <div className="md:w-1/2 mb-10 md:mb-0 z-10">
           <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-grotesk uppercase tracking-wider text-cream leading-none mb-4 select-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
@@ -63,9 +75,9 @@ const Hero: React.FC = () => {
           </h1>
           {/* Neon accent bar */}
           <div className="w-24 h-1.5 bg-neon mb-6 rounded-full mx-auto md:mx-0 shadow-[0_0_10px_#6FFF00]"></div>
-          
+
           <p className="text-lg md:text-xl font-mono text-cream/70 mb-10 max-w-lg mx-auto md:mx-0 leading-relaxed transition-colors">
-            A Frontend Developer who turns ideas into stunning web realities in the vast universe of code.
+            A Developer who turns ideas into stunning web realities in the vast universe of code.
           </p>
           <a
             href="#about"

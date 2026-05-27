@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { timelineData } from '../timelineData';
 import type { TimelineItem } from '../types';
 import AnimateOnScroll from './AnimateOnScroll';
@@ -11,6 +11,40 @@ const Timeline: React.FC = () => {
   // Let's start with all to show the "connected" nature immediately.
   const [selectedCategories, setSelectedCategories] = useState<TimelineItem['category'][]>(['PCSHSPL', 'SAMSEN', 'CHULA']);
 
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const activeLineRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const section = sectionRef.current;
+      const activeLine = activeLineRef.current;
+      if (!section || !activeLine) return;
+
+      const rect = section.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+
+      // Start growing when 65% of screen is below section top
+      const startOffset = viewportHeight * 0.65;
+      // Complete growth when 25% of screen remains above section bottom
+      const endOffset = viewportHeight * 0.25;
+
+      const scrollRange = rect.height - startOffset + endOffset;
+      const scrolled = -rect.top + startOffset;
+      const activeProgress = Math.max(0, Math.min(1, scrolled / scrollRange));
+
+      activeLine.style.height = `${activeProgress * 100}%`;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
+    setTimeout(handleScroll, 50);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
+  }, [selectedCategories]);
+
   const toggleCategory = (category: TimelineItem['category']) => {
     setSelectedCategories(prev =>
       prev.includes(category)
@@ -22,20 +56,20 @@ const Timeline: React.FC = () => {
   const filteredData = timelineData.filter(item => selectedCategories.includes(item.category));
 
   return (
-    <section id="timeline" className="py-20 md:py-32 relative overflow-hidden min-h-screen">
+    <section id="timeline" ref={sectionRef} className="py-20 md:py-32 relative overflow-hidden min-h-screen">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#010828]/50 to-transparent -z-10"></div>
 
       <div className="container mx-auto px-4 md:px-8 relative z-10">
         <AnimateOnScroll animation="slide-up">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-grotesk uppercase tracking-widest text-cream mb-2">
+            <h2 className="text-2xl md:text-5xl font-grotesk uppercase tracking-widest text-cream mb-2">
               Mission Log
             </h2>
-            <p className="text-2xl font-condiment text-neon tracking-wide mb-4 transform -rotate-1 select-none">
+            <p className="text-lg md:text-2xl font-condiment text-neon tracking-wide mb-4 transform -rotate-1 select-none">
               A chronicle of development phases
             </p>
             <div className="w-20 h-1 bg-neon mx-auto mb-6 rounded-full shadow-[0_0_8px_#6FFF00]"></div>
-            <p className="text-cream/70 max-w-2xl mx-auto font-mono text-sm md:text-base">
+            <p className="text-cream/70 max-w-2xl mx-auto font-mono text-xs sm:text-sm md:text-base">
               Select mission phases to view the trajectory.
             </p>
           </div>
@@ -72,8 +106,14 @@ const Timeline: React.FC = () => {
 
         {/* Timeline Content */}
         <div className="relative max-w-4xl mx-auto">
-          {/* Central Line - Always visible to show continuity */}
-          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-neon/0 via-neon/20 to-neon/0 md:-ml-0.5 shadow-[0_0_8px_rgba(111,255,0,0.15)]"></div>
+          {/* Central Line - Scroll-responsive laser path */}
+          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-1 bg-white/5 md:-ml-0.5 rounded-full overflow-hidden">
+            <div
+              ref={activeLineRef}
+              className="absolute top-0 left-0 w-full bg-gradient-to-b from-neon via-cyan-400 to-neon shadow-[0_0_15px_#6FFF00] transition-all duration-75 ease-out rounded-full"
+              style={{ height: '0%' }}
+            ></div>
+          </div>
 
           <div className="space-y-12">
             {filteredData.map((item, index) => (
@@ -110,7 +150,7 @@ const Timeline: React.FC = () => {
                         <span className="text-xs text-cream/50 uppercase tracking-widest font-mono">{item.category}</span>
                       </div>
 
-                      <h3 className="text-2xl font-grotesk uppercase tracking-wider text-cream mb-3 group-hover:text-neon transition-colors">
+                      <h3 className="text-lg sm:text-xl md:text-2xl font-grotesk uppercase tracking-wider text-cream mb-3 group-hover:text-neon transition-colors">
                         {item.title}
                       </h3>
 

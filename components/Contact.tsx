@@ -31,17 +31,17 @@ const Contact: React.FC = () => {
     <section id="contact" className="py-20 md:py-32 relative z-10">
       <div className="container mx-auto text-center max-w-4xl px-4">
         <AnimateOnScroll animation="slide-up">
-          <h2 className="text-3xl md:text-5xl font-grotesk uppercase tracking-widest text-cream mb-2">
+          <h2 className="text-2xl md:text-5xl font-grotesk uppercase tracking-widest text-cream mb-2">
             Let's Connect
           </h2>
           {/* Accent Cursive Subtitle */}
-          <p className="text-2xl font-condiment text-neon tracking-wide mb-4 transform -rotate-1 select-none">
+          <p className="text-lg md:text-2xl font-condiment text-neon tracking-wide mb-4 transform -rotate-1 select-none">
             Establish a secure channel
           </p>
           {/* Underline neon bar */}
           <div className="w-20 h-1 bg-neon mx-auto mb-10 rounded-full shadow-[0_0_8px_#6FFF00]"></div>
           
-          <p className="text-sm md:text-base font-mono text-cream/70 leading-relaxed mb-12 max-w-2xl mx-auto">
+          <p className="text-xs sm:text-sm md:text-base font-mono text-cream/70 leading-relaxed mb-12 max-w-2xl mx-auto">
             I'm always open to discussing new projects, creative ideas, or opportunities. Fill out the form below to beam a message directly to my inbox.
           </p>
         </AnimateOnScroll>
@@ -136,7 +136,7 @@ const Contact: React.FC = () => {
             
             <button
               type="submit"
-              className="liquid-glass w-full md:w-auto font-grotesk uppercase tracking-widest text-lg text-cream hover:text-neon py-4 px-12 rounded-full border border-white/10 shadow-[0_0_20px_rgba(111,255,0,0.1)] hover:shadow-[0_0_35px_rgba(111,255,0,0.3)] transform hover:scale-105 transition-all duration-300"
+              className="liquid-glass w-full md:w-auto font-grotesk uppercase tracking-widest text-sm md:text-lg text-cream hover:text-neon py-3 px-6 md:py-4 md:px-12 rounded-full border border-white/10 shadow-[0_0_20px_rgba(111,255,0,0.1)] hover:shadow-[0_0_35px_rgba(111,255,0,0.3)] transform hover:scale-105 transition-all duration-300"
             >
               Send Message
             </button>

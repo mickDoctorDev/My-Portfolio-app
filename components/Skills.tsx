@@ -52,7 +52,7 @@ const SkillCard = ({ skill }: { skill: Skill }) => (
     <div className="w-16 h-16 mb-4 text-cream transition-colors duration-300 group-hover/card:text-neon">
       {skill.icon}
     </div>
-    <p className="text-lg font-mono text-cream transition-colors duration-300 group-hover/card:text-neon">
+    <p className="text-sm sm:text-base md:text-lg font-mono text-cream transition-colors duration-300 group-hover/card:text-neon">
       {skill.name}
     </p>
   </div>
@@ -124,11 +124,11 @@ const Skills: React.FC = () => {
       
       <div className="container mx-auto text-center px-4 md:px-8">
         <AnimateOnScroll animation="slide-up">
-          <h2 className="text-3xl md:text-5xl font-grotesk uppercase tracking-widest text-cream mb-2">
+          <h2 className="text-2xl md:text-5xl font-grotesk uppercase tracking-widest text-cream mb-2">
             My Tech Toolkit
           </h2>
           {/* Accent Cursive Subtitle */}
-          <p className="text-2xl font-condiment text-neon tracking-wide mb-4 transform -rotate-1 select-none">
+          <p className="text-lg md:text-2xl font-condiment text-neon tracking-wide mb-4 transform -rotate-1 select-none">
             An inventory of systems and modules
           </p>
           {/* Underline neon bar */}

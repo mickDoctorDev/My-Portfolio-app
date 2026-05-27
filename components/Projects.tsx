@@ -8,6 +8,30 @@ const ZOMBIE_logo = "../assets/images/SAMSEN_VS_ZOMBIE_logo.png";
 
 const projectsData: Project[] = [
   {
+    title: 'Nopcompany',
+    description: 'A service website aimed at resolving issues within my family business, enhanced with a chatbot.',
+    tags: ['React', 'NextJS', 'MongoDB', 'Gemini API'],
+    imageUrl: "https://znzzn7sflh66ipma.public.blob.vercel-storage.com/DataTimeline%20photoes/Screenshot%202569-05-27%20at%2021.52.29.png",
+    liveUrl: 'https://nopcompany.vercel.app/',
+    githubUrl: 'https://github.com/mickDoctorDev/web-comess-final-project.git',
+  },
+  {
+    title: 'Moodee - CP CUP 2025',
+    description: 'A application for monitoring the pig behaviour in CP farm',
+    tags: ['React', 'ML', 'Image processing', 'Postman'],
+    imageUrl: "https://znzzn7sflh66ipma.public.blob.vercel-storage.com/DataTimeline%20photoes/Screenshot%202569-05-27%20at%2021.55.04.png",
+    liveUrl: 'https://moodeew.vercel.app/',
+    githubUrl: 'https://github.com/wirepecion/test-web-figma-bot.git',
+  },
+  {
+    title: 'Python Hunt 2026 Grader',
+    description: 'An enhancement of the folkiesss/cafe-grader-docker project, deployed on a Google Cloud VM to serve as an automated grading system for participants.',
+    tags: ['Docker', 'Python', 'Google Cloud'],
+    imageUrl: "https://znzzn7sflh66ipma.public.blob.vercel-storage.com/DataTimeline%20photoes/Screenshot%202569-05-27%20at%2022.09.41.png",
+    liveUrl: '#',
+    githubUrl: 'https://github.com/mickDoctorDev/cafe-grader-docker.git',
+  },
+  {
     title: 'SAMTECH_Application',
     description: 'Color detection application with live-cam on mobile phone',
     tags: ['Flutter', 'Dart', 'App', 'iOS', 'Android'],
@@ -23,6 +47,7 @@ const projectsData: Project[] = [
     liveUrl: '#',
     githubUrl: 'https://github.com/mickDoctorDev/SAMSEN_VS_ZOMBIE-Edition',
   },
+
 ];
 
 const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
@@ -30,7 +55,7 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
     <div className="group liquid-glass border border-white/10 rounded-2xl overflow-hidden transition-all duration-500 hover:shadow-[0_0_30px_rgba(111,255,0,0.18)] hover:border-neon/40 hover:-translate-y-2 hover:scale-105 flex flex-col h-full shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
       <img src={project.imageUrl} alt={project.title} className="w-full h-48 object-cover border-b border-white/10 transition-transform duration-700 group-hover:scale-105" />
       <div className="p-6 flex flex-col flex-grow">
-        <h3 className="text-2xl font-grotesk uppercase tracking-wider mb-2 text-cream group-hover:text-neon transition-colors">{project.title}</h3>
+        <h3 className="text-lg sm:text-xl md:text-2xl font-grotesk uppercase tracking-wider mb-2 text-cream group-hover:text-neon transition-colors">{project.title}</h3>
         <p className="font-mono text-cream/70 text-sm leading-relaxed mb-4 flex-grow">{project.description}</p>
         <div className="flex flex-wrap gap-2 mb-6">
           {project.tags.map((tag) => (
@@ -39,11 +64,17 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
             </span>
           ))}
         </div>
-        <div className="mt-auto flex items-center space-x-4 pt-4 border-t border-white/10">
+        <div className="mt-auto flex items-center space-x-6 pt-4 border-t border-white/10">
           <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="flex items-center font-mono text-sm text-cream/70 hover:text-neon transition-colors">
             <GitHubIcon className="w-5 h-5 mr-2" />
             Source Code
           </a>
+          {project.liveUrl && project.liveUrl !== '#' && (
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="flex items-center font-mono text-sm text-cream/70 hover:text-neon transition-colors">
+              <ExternalLinkIcon className="w-5 h-5 mr-2" />
+              Live Demo
+            </a>
+          )}
         </div>
       </div>
     </div>
@@ -61,11 +92,11 @@ const Projects: React.FC = () => {
       </div>
       <div className="container mx-auto text-center px-4 md:px-8">
         <AnimateOnScroll animation="slide-up">
-          <h2 className="text-3xl md:text-5xl font-grotesk uppercase tracking-widest text-cream mb-2">
+          <h2 className="text-2xl md:text-5xl font-grotesk uppercase tracking-widest text-cream mb-2">
             Constellations of Code
           </h2>
           {/* Accent cursive subtitle */}
-          <p className="text-2xl font-condiment text-neon tracking-wide mb-4 transform -rotate-1 select-none">
+          <p className="text-lg md:text-2xl font-condiment text-neon tracking-wide mb-4 transform -rotate-1 select-none">
             My systems and creations
           </p>
           {/* Underline neon bar */}
