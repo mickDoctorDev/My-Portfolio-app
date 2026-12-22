@@ -4,9 +4,9 @@ import airdropPoster from '../assets/models/airdrop-poster.webp';
 import folderPoster from '../assets/models/folder-poster.webp';
 
 interface WelcomeProps {
-  /** Smoke covers the whole screen: put the home page underneath. */
+  /** Smoke covers the whole screen: put the home page underneath. onOpenPortfolio is the same for the folder's light. */
   onEnter: () => void;
-  /** Smoke has cleared: this screen can go away. */
+  /** Smoke or light has cleared: this screen can go away. */
   onDone: () => void;
   onOpenPortfolio: () => void;
 }
@@ -17,7 +17,7 @@ const Welcome: React.FC<WelcomeProps> = ({ onEnter, onDone, onOpenPortfolio }) =
   const folder = useRef<HTMLSpanElement>(null);
   const opening = useRef<ReturnType<typeof createOpening> | null>(null);
   const [isReady, setIsReady] = useState(false);
-  const [stage, setStage] = useState<'idle' | 'launching' | 'landing'>('idle');
+  const [stage, setStage] = useState<'idle' | 'launching' | 'landing' | 'opened'>('idle');
 
   // Without WebGL, or if a model fails to load, the still pictures stay and the buttons keep working.
   useEffect(() => {
@@ -41,20 +41,22 @@ const Welcome: React.FC<WelcomeProps> = ({ onEnter, onDone, onOpenPortfolio }) =
     };
   }, []);
 
-  const enter = async () => {
+  const go = async (which: 'rocket' | 'folder') => {
     if (stage !== 'idle') return;
+    const swap = which === 'rocket' ? onEnter : onOpenPortfolio;
+    if (which === 'folder') import('./PortfolioViewer').catch(() => {}); // start loading while the folder opens
     if (isReady && opening.current && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setStage('launching');
       try {
-        await opening.current.launch(onDone);
-        setStage('landing');
-        onEnter();
+        await opening.current.play(which, onDone);
+        setStage(which === 'rocket' ? 'landing' : 'opened');
+        swap();
         return;
       } catch (error) {
-        console.warn('Launch skipped.', error);
+        console.warn('Animation skipped.', error);
       }
     }
-    onEnter();
+    swap();
     onDone();
   };
 
@@ -68,11 +70,11 @@ const Welcome: React.FC<WelcomeProps> = ({ onEnter, onDone, onOpenPortfolio }) =
   return (
     <div className={`opening ${stage} ${isReady ? 'ready' : ''}`}>
       <div className="opening-items">
-        <button type="button" className="opening-main" onClick={enter} {...hover('airdrop')}>
+        <button type="button" className="opening-main" onClick={() => go('rocket')} {...hover('airdrop')}>
           <span className="slot" ref={airdrop}><img src={airdropPoster} alt="" /></span>
           <strong className="cond">Welcome to My Universe</strong>
         </button>
-        <button type="button" className="opening-side" onClick={onOpenPortfolio} {...hover('folder')}>
+        <button type="button" className="opening-side" onClick={() => go('folder')} {...hover('folder')}>
           <span className="slot" ref={folder}><img src={folderPoster} alt="" /></span>
           <strong className="cond">ME in my school</strong>
         </button>

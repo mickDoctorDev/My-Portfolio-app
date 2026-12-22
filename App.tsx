@@ -35,7 +35,7 @@ const App: React.FC = () => {
         <Welcome
           onEnter={() => showView('home')}
           onDone={() => setIsOpening(false)}
-          onOpenPortfolio={() => { setIsOpening(false); showView('portfolio'); }}
+          onOpenPortfolio={() => showView('portfolio')}
         />
       )}
 

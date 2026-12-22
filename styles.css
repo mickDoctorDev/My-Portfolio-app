@@ -47,7 +47,7 @@ img { max-width: 100%; }
 /* opening */
 .opening { position: fixed; inset: 0; z-index: 60; overflow: hidden; }
 .opening-stage { position: absolute; inset: 0; pointer-events: none; --veil: 0; }
-.opening-stage::after { content: ""; position: absolute; inset: 0; background: #ebe6fb; opacity: var(--veil); }
+.opening-stage::after { content: ""; position: absolute; inset: 0; background: var(--veil-color); opacity: var(--veil); }
 .opening-stage canvas { position: absolute; inset: 0; display: block; z-index: 1; opacity: 0; transition: opacity .5s; }
 .opening.ready .opening-stage canvas { opacity: 1; }
 .opening-items { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; gap: clamp(24px, 7vw, 130px); padding: 3svh 24px 8svh; }
@@ -60,7 +60,7 @@ img { max-width: 100%; }
 .opening-items strong { position: relative; z-index: 2; font-size: clamp(1.5rem, 3.4vw, 3.4rem); transition: color .2s; }
 .opening-side strong { font-size: clamp(1.1rem, 1.7vw, 1.8rem); color: var(--ice); }
 .opening-main:hover strong, .opening-side:hover strong { color: var(--accent); }
-.opening.launching .opening-items, .opening.landing .opening-items { opacity: 0; pointer-events: none; transition: opacity .3s; }
+.opening:not(.idle) .opening-items { opacity: 0; pointer-events: none; transition: opacity .3s; }
 .opening.landing { pointer-events: none; }
 
 /* pdf viewer */

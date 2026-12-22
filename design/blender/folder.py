@@ -21,9 +21,10 @@ W, H = 2.9, 1.9
 hw = W / 2
 back = [(-hw, 0), (hw, 0), (hw, H + .1), (-.28, H + .1), (-.46, H + .42), (-hw, H + .42)]
 slab('back', rounded(back, .17), .13, BACK, .045, (0, .26, 0), (math.radians(-5), 0, 0), root)
+pages = empty('pages', parent=root)                                      # rises when the folder opens
 page = lambda w, h: rounded([(-w / 2, 0), (w / 2, 0), (w / 2, h), (-w / 2, h)], .07)
-slab('page', page(2.5, 1.98), .03, PAPER, .008, (.06, .13, .1), (math.radians(-3), math.radians(2.5), 0), root)
-slab('page', page(2.5, 1.9), .03, PAPER, .008, (-.04, .05, .1), (math.radians(1), math.radians(-1.5), 0), root)
+slab('page', page(2.5, 1.98), .03, PAPER, .008, (.06, .13, .1), (math.radians(-3), math.radians(2.5), 0), pages)
+slab('page', page(2.5, 1.9), .03, PAPER, .008, (-.04, .05, .1), (math.radians(1), math.radians(-1.5), 0), pages)
 
 front = empty('front', (0, -.06, 0), (math.radians(10), 0, 0), root)     # leans open toward the viewer
 FH = 1.66
@@ -39,7 +40,7 @@ def piping(points):
             pts.append(.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t ** 3))
     pts.append(Vector(points[-1]))
     tube('piping', [(p.x, face, p.y) for p in pts], .027, WHITE, 8, parent=front)
-piping([(-.95, FH - .02), (-.86, 1.42), (-.35, 1.27), (.5, 1.27), (1.1, 1.13), (hw - .02, .84)])
+piping([(-.95, FH - .06), (-.86, 1.42), (-.35, 1.27), (.5, 1.27), (1.1, 1.13), (hw - .02, .84)])
 piping([(.72, .02), (.82, .27), (1.1, .45), (hw - .02, .5)])
 text('title', 'ME', .72, INK, (.08, face - .004, .86), parent=front, spacing=1.02)
 text('title', 'in my school', .42, INK, (.08, face - .004, .42), parent=front, spacing=1.05)
@@ -69,7 +70,7 @@ bpy.data.objects['orbit-star'].modifiers.new('soft', 'BEVEL').width = .025
 a = args()
 print('TRIS', tris())
 if a and a[0].endswith('.glb'):
-    export(a[0], root, orbit)
+    export(a[0], root, orbit, front, pages)
 elif a:
     draft = 'draft' in a
     area((-4, -6, 6), (0, 0, 1), 4, 760, '#ffffff')
