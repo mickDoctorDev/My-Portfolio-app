@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 
 interface AnimateOnScrollProps {
   children: React.ReactNode;
-  animation?: 'fade-in' | 'slide-up' | 'slide-left' | 'slide-right' | 'zoom-in';
+  animation?: 'fade-in' | 'slide-up';
   delay?: number; // Delay in milliseconds
   duration?: number; // Duration in milliseconds
   className?: string;

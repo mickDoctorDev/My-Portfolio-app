@@ -4,9 +4,10 @@ export interface Project {
   title: string;
   description: string;
   tags: string[];
-  imageUrl: string;
+  context?: string;
+  imageUrl?: string;
   liveUrl?: string;
-  githubUrl: string;
+  githubUrl?: string;
 }
 
 export interface Skill {
@@ -19,6 +20,6 @@ export interface TimelineItem {
   year: string;
   title: string;
   description: string;
-  category: 'PCSHSPL' | 'SAMSEN' | 'CHULA';
+  category: 'PCSHSPL' | 'SAMSEN' | 'CHULA' | 'SAMSEN & CHULA';
   image?: string;
 }
