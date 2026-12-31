@@ -52,7 +52,7 @@ img { max-width: 100%; }
 .opening.ready .opening-stage canvas { opacity: 1; }
 .opening-items { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; gap: clamp(24px, 7vw, 130px); padding: 3svh 24px 8svh; }
 .opening-items button { display: flex; flex-direction: column; align-items: center; gap: 2.5svh; border-radius: 24px; color: var(--hull); transition: opacity .25s; }
-.opening-items .slot { display: block; pointer-events: none; }
+.opening-items .slot { position: relative; display: block; pointer-events: none; }
 .opening-main .slot { height: 72svh; width: min(62svh, 52vw); }
 .opening-side .slot { height: 25svh; width: min(42svh, 27vw); }
 .opening-items img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.35); transition: opacity .4s; }
@@ -60,6 +60,21 @@ img { max-width: 100%; }
 .opening-items strong { position: relative; z-index: 2; font-size: clamp(1.5rem, 3.4vw, 3.4rem); transition: color .2s; }
 .opening-side strong { font-size: clamp(1.1rem, 1.7vw, 1.8rem); color: var(--ice); }
 .opening-main:hover strong, .opening-side:hover strong { color: var(--accent); }
+.click-hint { position: absolute; left: 60%; top: 74%; z-index: 3; width: 46px; opacity: 0; filter: drop-shadow(0 4px 10px #000a); }
+.click-hint svg { position: relative; width: 100%; }
+.click-hint i { position: absolute; left: -22px; top: -24px; width: 60px; height: 60px; border: 3px solid #fff; border-radius: 50%; opacity: 0; }
+.click-hint b { position: absolute; left: 42px; top: 24px; padding: 2px 12px; border-radius: 99px; background: #fff; color: var(--void); font-size: 1rem; line-height: 1.5; }
+.opening-side .click-hint { left: 68%; top: 66%; width: 36px; }
+.opening-side .click-hint b { left: 34px; top: 18px; font-size: .9rem; }
+/* One turn each, 8 s apart: the crate first, then the folder. */
+.opening.ready .click-hint { animation: click-move 8s ease-in-out 1.2s infinite; }
+.opening.ready .click-hint svg { transform-origin: 16% 8%; animation: click-press 8s ease-in-out 1.2s infinite; }
+.opening.ready .click-hint i { animation: click-ring 8s ease-out 1.2s infinite; }
+.opening.ready .opening-side :is(.click-hint, .click-hint svg, .click-hint i) { animation-delay: 5.2s; }
+.opening-items button:is(:hover, :focus-visible) .click-hint { visibility: hidden; }
+@keyframes click-move { 0% { opacity: 0; transform: translate(90px, 70px); } 5% { opacity: 1; } 12%, 32% { opacity: 1; transform: none; } 38%, 100% { opacity: 0; transform: none; } }
+@keyframes click-press { 0%, 14% { transform: none; } 17% { transform: scale(.78); } 20%, 23% { transform: none; } 26% { transform: scale(.78); } 29%, 100% { transform: none; } }
+@keyframes click-ring { 0%, 16% { opacity: 0; transform: scale(.2); } 17% { opacity: 1; } 24.9% { opacity: 0; transform: scale(1.3); } 25% { opacity: 0; transform: scale(.2); } 26% { opacity: 1; } 34%, 100% { opacity: 0; transform: scale(1.3); } }
 .opening:not(.idle) .opening-items { opacity: 0; pointer-events: none; transition: opacity .3s; }
 .opening.landing { pointer-events: none; }
 
@@ -89,6 +104,24 @@ img { max-width: 100%; }
 
 /* menu jumps */
 .hyperdrive { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
+
+/* arrival: grey screen, rocket, "Slide Down!!" (rocket timing lives in rocketDive.ts) */
+.slide-down { position: fixed; inset: 0; z-index: 55; display: grid; place-items: center; overflow: hidden; pointer-events: none; background: linear-gradient(#6f7488a6, #8a8fa38c); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); transform: translateY(-100%); transition: opacity .25s; }
+.slide-down.playing, .slide-down.leaving { animation: screen-drop 4.1s both; }
+.slide-down.leaving { opacity: 0; }
+.slide-down strong { font-size: clamp(3rem, 11vw, 10.5rem); line-height: 1; white-space: nowrap; color: #fff; text-shadow: 0 6px 30px #060817b3; opacity: 0; }
+.slide-down.playing strong, .slide-down.leaving strong { animation: words-follow .8s cubic-bezier(.2, 1.3, .4, 1) 1.4s both; }
+.slide-down-rocket { position: absolute; inset: 0; }
+@keyframes screen-drop { 0% { transform: translateY(-100%); animation-timing-function: cubic-bezier(.16, 1, .3, 1); } 14%, 87% { transform: none; animation-timing-function: cubic-bezier(.7, 0, .84, 0); } 100% { transform: translateY(100%); } }
+@keyframes words-follow { from { opacity: 0; transform: translateY(-60vh); } 35% { opacity: 1; } to { opacity: 1; transform: none; } }
+
+/* pinned to the bottom of the screen: 5 s there, 5 s away */
+.scroll-cue { position: fixed; left: 50%; bottom: 20px; z-index: 20; display: inline-flex; align-items: center; gap: 10px; padding: 11px 24px; border-radius: 99px; background: #0c1126e6; box-shadow: inset 0 0 0 1.5px var(--accent), 0 8px 26px #000a; color: var(--hull); font-weight: 700; line-height: 1.4; white-space: nowrap; transform: translateX(-50%); animation: cue 10s ease-in-out 4.5s infinite backwards; }
+.scroll-cue:hover { background: var(--accent); color: var(--void); }
+.scroll-cue:is(:hover, :focus-visible) { animation-play-state: paused; }
+.scroll-cue svg { width: 1.2em; height: 1.2em; animation: nudge 1.8s ease-in-out infinite; }
+@keyframes cue { 0%, 55%, 100% { opacity: 0; visibility: hidden; transform: translate(-50%, 24px); } 5%, 50% { opacity: 1; visibility: visible; transform: translate(-50%, 0); } }
+@keyframes nudge { 50% { transform: translateY(4px); } }
 
 /* hero */
 .hero { --stage: min(52vw, (100svh - 84px) * .95);
@@ -244,6 +277,7 @@ img { max-width: 100%; }
 .odo i { display: block; height: 1.1em; font-style: normal; text-align: center; }
 
 @media (max-width: 820px) {
+  .scroll-cue { bottom: 16px; padding: 9px 20px; font-size: .95rem; }
   .opening-items { flex-direction: column; align-items: center; gap: 4svh; padding: 3svh 16px 5svh; }
   .opening-items button { gap: 1.5svh; }
   .opening-main .slot { height: 50svh; width: min(88vw, 46svh); }
@@ -296,6 +330,8 @@ img { max-width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .opening.ready .click-hint { opacity: 1; animation: none; }
+  .opening.ready .click-hint :is(svg, i), .scroll-cue, .scroll-cue svg { animation: none; }
   .reveal-element { opacity: 1; transform: none; transition: none; }
   .sky::before { animation: none; }
   .odo > span > span { transition: none; }

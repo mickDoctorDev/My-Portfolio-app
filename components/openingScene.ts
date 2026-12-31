@@ -82,6 +82,25 @@ const glowTexture = () => {
   return new THREE.CanvasTexture(canvas);
 };
 
+export const createLoader = () => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+
+/** Engine flame for the rocket's `ship` part, hidden until lit. */
+export const createFlame = () => {
+  const flame = new THREE.Group();
+  const cone = (radius: number, height: number, color: string, opacity: number) => {
+    const geometry = new THREE.ConeGeometry(radius, height, 24, 1, true).rotateX(Math.PI).translate(0, -height / 2, 0);
+    const material = new THREE.MeshBasicMaterial({ color, opacity, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+    return new THREE.Mesh(geometry, material);
+  };
+  flame.add(cone(0.42, 2.6, '#8b4ff5', 0.7), cone(0.3, 1.9, '#c9b2ff', 0.8), cone(0.17, 1.1, '#ffffff', 1));
+  const glow = new THREE.PointLight('#c9a8ff', 0, 0, 1.4);
+  glow.position.y = -0.5;
+  flame.add(glow);
+  flame.position.y = 0.4;
+  flame.visible = false;
+  return { flame, glow };
+};
+
 export const createOpening = (host: HTMLElement, slots: Record<Item, HTMLElement>, calm: boolean) => {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -109,7 +128,7 @@ export const createOpening = (host: HTMLElement, slots: Record<Item, HTMLElement
   const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 60);
   camera.position.z = VIEW / 2 / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
 
-  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const loader = createLoader();
   let isDisposed = false;
 
   /** Loads a model and centres it, so it turns around its own middle. */
@@ -140,18 +159,7 @@ export const createOpening = (host: HTMLElement, slots: Record<Item, HTMLElement
   let onCovered = () => {}, onCleared = () => {}, isCovered = false;
 
   // ---- flame and smoke
-  const flame = new THREE.Group();
-  const cone = (radius: number, height: number, color: string, opacity: number) => {
-    const geometry = new THREE.ConeGeometry(radius, height, 24, 1, true).rotateX(Math.PI).translate(0, -height / 2, 0);
-    const material = new THREE.MeshBasicMaterial({ color, opacity, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
-    return new THREE.Mesh(geometry, material);
-  };
-  flame.add(cone(0.42, 2.6, '#8b4ff5', 0.7), cone(0.3, 1.9, '#c9b2ff', 0.8), cone(0.17, 1.1, '#ffffff', 1));
-  const glow = new THREE.PointLight('#c9a8ff', 0, 0, 1.4);
-  glow.position.y = -0.5;
-  flame.add(glow);
-  flame.position.y = 0.4;
-  flame.visible = false;
+  const { flame, glow } = createFlame();
 
   const puffMap = smokeTexture();
   const puffs: { sprite: THREE.Sprite; u: number; v: number; start: number; size: number; spin: number }[] = [];

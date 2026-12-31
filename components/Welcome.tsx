@@ -11,6 +11,14 @@ interface WelcomeProps {
   onOpenPortfolio: () => void;
 }
 
+const ClickHint: React.FC = () => (
+  <span className="click-hint" aria-hidden="true">
+    <i />
+    <svg viewBox="0 0 24 24"><path d="M4 2l15 11.2-6.6 1 3.8 7.2-3 1.5-3.7-7.3L4 20.4z" fill="#fff" stroke="#060817" strokeWidth="1.4" strokeLinejoin="round" /></svg>
+    <b>Click</b>
+  </span>
+);
+
 const Welcome: React.FC<WelcomeProps> = ({ onEnter, onDone, onOpenPortfolio }) => {
   const host = useRef<HTMLDivElement>(null);
   const airdrop = useRef<HTMLSpanElement>(null);
@@ -71,11 +79,11 @@ const Welcome: React.FC<WelcomeProps> = ({ onEnter, onDone, onOpenPortfolio }) =
     <div className={`opening ${stage} ${isReady ? 'ready' : ''}`}>
       <div className="opening-items">
         <button type="button" className="opening-main" onClick={() => go('rocket')} {...hover('airdrop')}>
-          <span className="slot" ref={airdrop}><img src={airdropPoster} alt="" /></span>
+          <span className="slot" ref={airdrop}><img src={airdropPoster} alt="" /><ClickHint /></span>
           <strong className="cond">Welcome to My Universe</strong>
         </button>
         <button type="button" className="opening-side" onClick={() => go('folder')} {...hover('folder')}>
-          <span className="slot" ref={folder}><img src={folderPoster} alt="" /></span>
+          <span className="slot" ref={folder}><img src={folderPoster} alt="" /><ClickHint /></span>
           <strong className="cond">ME in my school</strong>
         </button>
       </div>
