@@ -9,6 +9,8 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ScrollToTopButton from './components/ScrollToTopButton';
 import Timeline from './components/Timeline';
+import ScrollCue from './components/ScrollCue';
+import SlideDown from './components/SlideDown';
 import Welcome from './components/Welcome';
 import Sky from './components/Sky';
 import { travelTo } from './components/hyperdrive';
@@ -61,6 +63,8 @@ const App: React.FC = () => {
             <Footer />
           </div>
           <ScrollToTopButton />
+          {!isOpening && <SlideDown />}
+          {!isOpening && <ScrollCue />}
         </>
       )}
     </div>
